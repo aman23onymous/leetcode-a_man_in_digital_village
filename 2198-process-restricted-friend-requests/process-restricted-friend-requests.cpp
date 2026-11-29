@@ -2,16 +2,16 @@ class Solution {
 public:
     vector<int> par;
     int fin(int i){
-        return par[i]=(par[i]==i?i:fin(par[i]));
+        return (par[i]==i?i:fin(par[i]));
     }
     bool ade(int i,int j,vector<vector<int>>& res){
         i=fin(i);
         j=fin(j);
-        vector<int> npa=par;
+        int vv=par[i];
         par[i]=j;
         for(auto x:res){
             if(fin(x[0])==fin(x[1])){
-                par=npa;
+                par[i]=vv;
                 return 0;
             }
         }
